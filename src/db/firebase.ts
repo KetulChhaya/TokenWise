@@ -113,7 +113,7 @@ export function createFirebaseHandler(config: FirebaseConfig): FirebaseHandler {
             status: log.status,
             ...(log.error_message && { error_message: log.error_message }),
             metadata: log.metadata ? JSON.stringify(log.metadata) : null,
-            createdAt: log.timestamp, // Store ISO format timestamp as createdAt
+            createdAt: new Date(log.timestamp).toISOString(),
           };
 
           // SAFETY: Only insert into the specified collection - never touch other collections

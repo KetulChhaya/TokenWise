@@ -185,7 +185,8 @@ const monitored = await monitor(openai, {
 ### **Metadata Conventions:**
 ```json
 {
-  "timestamp": "2024-01-15T10:30:45Z",
+  "timestamp": 1705313445000,
+  "createdAt": "2024-01-15T10:30:45Z",
   "model": "gpt-4o-mini",
   "cost": 0.000234,
   "metadata": {

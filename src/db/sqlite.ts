@@ -33,7 +33,7 @@ export async function createSQLiteHandler(config?: SQLiteConfig): Promise<SQLite
   const createTableStatement = `
       CREATE TABLE IF NOT EXISTS ${tableName}(
           id INTEGER PRIMARY KEY AUTOINCREMENT,
-          timestamp TEXT NOT NULL,
+          timestamp INTEGER NOT NULL,
           provider TEXT NOT NULL,
           model TEXT NOT NULL,
           input_tokens INTEGER,
@@ -59,7 +59,7 @@ export async function createSQLiteHandler(config?: SQLiteConfig): Promise<SQLite
           cost: log.cost ?? null,
           error_message: log.error_message ?? null,
           metadata: log.metadata ? JSON.stringify(log.metadata) : null,
-          createdAt: log.timestamp, // Store ISO format timestamp as createdAt
+          createdAt: new Date(log.timestamp).toISOString(),
         };
         // Insert the log record into the database
         const insertStatement = db.prepare(`

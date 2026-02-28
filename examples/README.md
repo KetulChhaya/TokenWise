@@ -133,7 +133,7 @@ for await (const chunk of stream) {
 ### SQLite
 - Database file: `llm-logs.db`
 - Table: `llm_logs`
-- Columns: timestamp, provider, model, input_tokens, output_tokens, cost, latency_ms, status, metadata
+- Columns: timestamp (Unix ms), createdAt (ISO string), provider, model, input_tokens, output_tokens, cost, latency_ms, status, metadata
 
 ### Firebase
 - Collection: `openai_logs` (basic) or `streaming_logs` (streaming)

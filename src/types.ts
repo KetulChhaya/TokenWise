@@ -1,5 +1,5 @@
 export interface LogRecord {
-  timestamp: string;
+  timestamp: number;
   provider: string;
   model: string;
   input_tokens?: number | undefined;

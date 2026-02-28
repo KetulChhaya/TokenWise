@@ -109,7 +109,7 @@ export class StreamWrapper {
     );
     
     const log: LogRecord = {
-      timestamp: new Date().toISOString(),
+      timestamp: Date.now(),
       provider: "openai",
       model: this.options.model,
       input_tokens: finalInputTokens,

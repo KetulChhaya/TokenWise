@@ -142,7 +142,7 @@ export const monitor = async (openai: OpenAI, monitorOptions?: MonitorOptions): 
                           );
 
                           const log: LogRecord = {
-                            timestamp: new Date().toISOString(),
+                            timestamp: Date.now(),
                             provider: "openai",
                             model: model,
                             input_tokens: prompt_tokens,
@@ -160,7 +160,7 @@ export const monitor = async (openai: OpenAI, monitorOptions?: MonitorOptions): 
                         const latency = Date.now() - startTime;
 
                         const log: LogRecord = {
-                          timestamp: new Date().toISOString(),
+                          timestamp: Date.now(),
                           provider: "openai",
                           model: body.model,
                           input_tokens: undefined,
